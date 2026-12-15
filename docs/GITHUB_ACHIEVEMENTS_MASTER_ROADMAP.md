@@ -7,7 +7,7 @@ Comprehensive tracking of all GitHub Profile Achievements, Profile Highlights, a
 | Achievement | Status | Evidence |
 |---|---|---|
 | **Quickdraw** | **Earned** (visible on profile) | [Achievements#1](https://github.com/AM-mirzanejad/Achievements/issues/1) (closed in 5s) |
-| **YOLO** | **Pending** (PR merged; awaiting profile display) | [Achievements#2](https://github.com/AM-mirzanejad/Achievements/pull/2) (0 reviews, merged) |
+| **YOLO** | **Earned** (visible on profile) | [Achievements#2](https://github.com/AM-mirzanejad/Achievements/pull/2) (0 reviews, merged) |
 | **Pull Shark** | **Earned — Bronze (x2)** (32+ merged PRs) | Visible on profile; 96 remaining for Silver (128), 992 for Gold (1,024) |
 
 ## 2. Remaining Achievement Missions
