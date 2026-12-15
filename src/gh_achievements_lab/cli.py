@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import sys
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from typing import Sequence
 
 
@@ -85,8 +86,10 @@ def build_parser() -> argparse.ArgumentParser:
         description="GitHub Achievements Lab CLI",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
-    subparsers.add_parser("list", help="List GitHub profile achievements")
-    subparsers.add_parser("preflight", help="Run local environment preflight checks")
+    list_parser = subparsers.add_parser("list", help="List GitHub profile achievements")
+    list_parser.add_argument("--json", action="store_true", help="Output as JSON")
+    preflight_parser = subparsers.add_parser("preflight", help="Run local environment preflight checks")
+    preflight_parser.add_argument("--json", action="store_true", help="Output as JSON")
     check_parser = subparsers.add_parser("check", help="Show details for a specific achievement")
     check_parser.add_argument("name", help="Achievement name (case-insensitive)")
     return parser
@@ -98,15 +101,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "list":
-        for ach in list_achievements():
-            print(f"- {ach.name}: {ach.requirement} [{ach.tiers}]")
+        achievements = list_achievements()
+        if args.json:
+            print(json.dumps([asdict(a) for a in achievements], indent=2))
+        else:
+            for ach in achievements:
+                print(f"- {ach.name}: {ach.requirement} [{ach.tiers}]")
         return 0
 
     if args.command == "preflight":
         checks = run_preflight()
-        for key, value in checks.items():
-            status = "OK" if value else "MISSING"
-            print(f"{key}: {status}")
+        if args.json:
+            print(json.dumps(checks, indent=2))
+        else:
+            for key, value in checks.items():
+                status = "OK" if value else "MISSING"
+                print(f"{key}: {status}")
         return 0 if checks["git_available"] else 1
 
     if args.command == "check":

@@ -1,5 +1,7 @@
 """Tests for gh_achievements_lab.cli."""
 
+import json
+
 from gh_achievements_lab.cli import list_achievements, main, run_preflight
 
 
@@ -27,3 +29,10 @@ def test_cli_check_found_and_not_found(capsys) -> None:
     assert main(["check", "quickdraw"]) == 0
     assert "Quickdraw:" in capsys.readouterr().out
     assert main(["check", "nonexistent"]) == 1
+
+
+def test_cli_list_json_output(capsys) -> None:
+    assert main(["list", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert isinstance(data, list)
+    assert any(item["name"] == "Quickdraw" for item in data)
