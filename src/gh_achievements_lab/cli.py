@@ -87,6 +87,8 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("list", help="List GitHub profile achievements")
     subparsers.add_parser("preflight", help="Run local environment preflight checks")
+    check_parser = subparsers.add_parser("check", help="Show details for a specific achievement")
+    check_parser.add_argument("name", help="Achievement name (case-insensitive)")
     return parser
 
 
@@ -106,6 +108,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             status = "OK" if value else "MISSING"
             print(f"{key}: {status}")
         return 0 if checks["git_available"] else 1
+
+    if args.command == "check":
+        target = args.name.strip().lower()
+        for ach in list_achievements():
+            if ach.name.lower() == target:
+                print(f"{ach.name}: {ach.requirement} ({ach.tiers})")
+                return 0
+        print(f"Unknown achievement: {args.name}", file=sys.stderr)
+        return 1
 
     return 1
 

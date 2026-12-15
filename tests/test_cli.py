@@ -21,3 +21,9 @@ def test_run_preflight_keys() -> None:
     checks = run_preflight()
     assert set(checks.keys()) == {"git_available", "gh_available", "inside_git_repo"}
     assert isinstance(checks["git_available"], bool)
+
+
+def test_cli_check_found_and_not_found(capsys) -> None:
+    assert main(["check", "quickdraw"]) == 0
+    assert "Quickdraw:" in capsys.readouterr().out
+    assert main(["check", "nonexistent"]) == 1
